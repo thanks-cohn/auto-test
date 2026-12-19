@@ -17,6 +17,7 @@ if not exist "%REDOWN_PYTHON%" (
   )
 )
 "%REDOWN_PYTHON%" -B "%lab%\check-kit.py" || exit /b 2
+if "%~1"=="--preflight" exit /b 0
 if "%~1"=="" (
   "%REDOWN_PYTHON%" -B "%lab%\research.py" gui
 ) else (

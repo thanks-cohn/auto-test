@@ -8,7 +8,8 @@ import json
 
 manifest = Path("kit.json")
 if manifest.is_file():
-    for name, expected in json.loads(manifest.read_bytes())["files"].items():
+    files = json.loads(manifest.read_bytes())["files"]
+    for name, expected in files.items():
         file = Path(name)
         if (
             file.is_symlink()
@@ -16,6 +17,13 @@ if manifest.is_file():
             or hashlib.sha256(file.read_bytes()).hexdigest() != expected
         ):
             raise SystemExit("Kit integrity check failed: " + name)
+
+    print(f"Kit integrity verified: {len(files)} files.", file=sys.stderr)
+
+if sys.argv[1:] == ["--integrity-only"]:
+    if not manifest.is_file():
+        raise SystemExit("Kit integrity manifest missing: kit.json")
+    raise SystemExit(0)
 
 if sys.version_info < (3, 10):
     raise SystemExit("Use Python 3.10 or newer.")
@@ -45,6 +53,7 @@ if missing:
             "pip",
             "install",
             "--disable-pip-version-check",
+            "--no-cache-dir",
             *missing,
         ],
         stdout=sys.stderr,

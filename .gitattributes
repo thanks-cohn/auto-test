@@ -1,0 +1,3 @@
+# Kit SHA-256 hashes cover exact committed bytes, including line endings.
+# Disable checkout conversion even when core.autocrlf=true on Windows.
+* -text

@@ -11,5 +11,6 @@ if [ -z "$python" ]; then
     python=.venv/bin/python
 fi
 "$python" -B "$lab/check-kit.py"
+if [ "${1:-}" = "--preflight" ]; then exit 0; fi
 if [ "$#" -eq 0 ]; then set -- gui; fi
 exec "$python" -B "$lab/research.py" "$@"

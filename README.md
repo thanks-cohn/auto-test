@@ -12,10 +12,14 @@ This independent test kit adapts the original Research Console 0.1.20 (source b4
        set "REDOWN_DOWNLOADS=%USERPROFILE%\Downloads"
        start "" "%ProgramFiles%\Google\Chrome\Application\chrome.exe" --user-data-dir="%REDOWN_USER_DATA_DIR%" --remote-debugging-port=0 --force-renderer-accessibility
 
-   If Chrome is elsewhere, substitute the actual chrome.exe path. You must have Python 3.10+ with Tcl/Tk; the launcher checks/installs dependencies on its first run. Do not expose the local debugging port; close this dedicated Chrome after testing.
+   If Chrome is elsewhere, substitute the actual chrome.exe path. You must have Python 3.10+ with Tcl/Tk; the launcher checks exact kit bytes and installs missing dependencies without a pip cache on its first run. Run `launch.cmd --preflight` to perform these checks without launching the GUI. A root `requirements.txt` forwards to the actual dependency list. Do not expose the local debugging port; close this dedicated Chrome after testing.
 3. In that test Chrome, load the already-extracted ReDown 0.1.18.43 at chrome://extensions. Check its version and extension ID ajppphdiamdobknpamcheohmdbdbeoal. Connect authorized TEST cloud accounts (Google, Dropbox, OneDrive) in ReDown and select ready destinations. Set Chrome screenshot shortcut Alt+Q at chrome://extensions/shortcuts. Use provider-default screenshot routing, not imported custom rules. Keep one English Chrome test window visible on the primary display, with the desktop unlocked.
 4. In the same Command Prompt, run `launch.cmd`. Click **Quick 8 Saves** in the original GUI, confirm, and leave Chrome alone. The button tests both actions once for each of the four destinations on https://go.dev/blog/gopher. Up to six Free cloud credits may be consumed; no charges or purchases are performed. Disconnected providers are skipped, not counted as verified. F8 stops new work.
 5. Export the completed report in the GUI console with `campaigns export latest`. It is also under REDOWN_LAB/image-runs. Keep raw/private reports local; share only redacted summaries. Do not blindly retry unknown delivery; resolve and restore settings first.
+
+## Checkout integrity
+
+Git preserves exact hashed bytes using the root .gitattributes (no automatic newline conversion). On a previously affected checkout, restore tracked files from the updated commit after saving any intentional edits. Do not regenerate hashes locally or disable the checker. `py -3 -B laboratory/agent-native/campaign13/check-kit.py --integrity-only` checks the package without installing dependencies.
 
 ## Linux X11 setup
 Use a non-default absolute REDOWN_USER_DATA_DIR and a dedicated profile, with desktop accessibility available. For Garuda use:
@@ -47,7 +51,7 @@ Reference runtime SHA-256 matches the 89-file receipt and the exact store ZIP. T
 
 
 ## Switch to a later branch or build
-The default target is 0.1.18.43. For a compatible new build from screenshot-and-more or a descendant, build and package that extension in its own checkout. Obtain its trusted build-receipt.json and exact unpacked runtime. Do not copy or edit runtime files in Auto-Cluddy. Use absolute paths and explicitly verify the receipt hash against the trusted build. On Windows Command Prompt:
+The default target is 0.1.18.43. For a compatible new build from screenshot-and-more or a descendant, build and package that extension in its own checkout. Obtain its trusted build-receipt.json and exact unpacked runtime. Do not copy or edit runtime files in Auto-Test. Use absolute paths and explicitly verify the receipt hash against the trusted build. On Windows Command Prompt:
 
     certutil -hashfile C:\path\to\build-receipt.json SHA256
     set "REDOWN_BUILD_RECEIPT=C:\path\to\build-receipt.json"
