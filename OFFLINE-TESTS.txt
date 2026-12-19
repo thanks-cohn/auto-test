@@ -1,0 +1,30 @@
+test_examples (test_campaigns.Planner.test_examples) ... ok
+test_inheritance (test_campaigns.Planner.test_inheritance) ... ok
+test_invalid (test_campaigns.Planner.test_invalid) ... ok
+test_safe (test_campaigns.Planner.test_safe) ... ok
+test_recorder (test_campaigns.Planner.test_recorder) ... ok
+test_autoexport (test_campaigns.Lanes.test_autoexport) ... ok
+test_fifth (test_campaigns.Lanes.test_fifth) ... ok
+test_limits (test_campaigns.Lanes.test_limits) ... ok
+test_reexport_rejects_corrupt_lane (test_campaigns.Lanes.test_reexport_rejects_corrupt_lane) ... ok
+test_reset_and_rates (test_campaigns.Lanes.test_reset_and_rates) ... ok
+test_gui_preset_and_cancel (test_target_binding.QuickSmoke.test_gui_preset_and_cancel) ... ok
+test_alternate_target_and_bad_member (test_target_binding.TargetBinding.test_alternate_target_and_bad_member) ... ok
+test_current_receipt (test_target_binding.TargetBinding.test_current_receipt) ... ok
+test_exact_runtime (test_target_binding.TargetBinding.test_exact_runtime) ... ok
+test_external_requires_hash (test_target_binding.TargetBinding.test_external_requires_hash) ... ok
+test_continuation (test_pacing.Actions.test_continuation) ... ok
+test_interruptions_and_zero (test_pacing.Actions.test_interruptions_and_zero) ... ok
+test_native_order (test_pacing.Actions.test_native_order) ... ok
+test_navigation_retry_and_scroll_settling (test_pacing.Actions.test_navigation_retry_and_scroll_settling) ... ok
+test_recovery_and_interruption (test_pacing.Actions.test_recovery_and_interruption) ... ok
+test_screenshot_and_viewport_paths (test_pacing.Actions.test_screenshot_and_viewport_paths) ... ok
+test_seed_and_discovery_independence (test_pacing.Actions.test_seed_and_discovery_independence) ... ok
+test_dispatch_and_inheritance (test_pacing.Planning.test_dispatch_and_inheritance) ... ok
+test_gui (test_pacing.Planning.test_gui) ... ok
+test_invalid (test_pacing.Planning.test_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.763s
+
+OK

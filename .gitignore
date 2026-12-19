@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+private/
+**/private/
+**/image-runs/
+**/DevToolsActivePort
+**/Chrome/
+**/User Data/
+.env
+.env.*
+*.zip
+redown-mini/
+node_modules/
